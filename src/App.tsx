@@ -1,3 +1,4 @@
+import { useScrollMotion } from "./motion";
 import { Portrait } from "./Portrait";
 import { useRef } from "react";
 import {
@@ -60,20 +61,32 @@ function Header() {
 function Hero() {
   return (
     <section id="home">
-      <Contours />
-      <Header />
-      <h1>On Chetrit</h1>
-      <Portrait />
-      <div className="role">
-        <CodeXml size={36} strokeWidth={2.5} />
-        <p>{profile.role}</p>
+      <div className="hero">
+        <Contours />
+        <Header />
+        <h1>On Chetrit</h1>
+        <div className="track" aria-hidden="true">
+          <div>{"Frontend developer / ".repeat(5)}</div>
+          <div>{"On Chetrit / ".repeat(8)}</div>
+        </div>
+        <Portrait />
+        <svg className="signature" aria-hidden="true" viewBox="0 0 400 300">
+          <path
+            pathLength="1"
+            d="M154 82 Q83 127 36 164 Q33 172 126 202 M279 14 Q196 131 138 287 Q174 222 205 181 M265 97 Q320 113 368 140 Q327 167 251 201 M56 239 Q199 207 342 223"
+          />
+        </svg>
+        <div className="role">
+          <CodeXml size={36} strokeWidth={2.5} />
+          <p>{profile.role}</p>
+        </div>
+        <a className="scroll" href="#work">
+          Scroll to explore{" "}
+          <span>
+            <ArrowDown />
+          </span>
+        </a>
       </div>
-      <a className="scroll" href="#work">
-        Scroll to explore{" "}
-        <span>
-          <ArrowDown />
-        </span>
-      </a>
     </section>
   );
 }
@@ -120,6 +133,7 @@ function Work() {
   );
 }
 function App() {
+  useScrollMotion();
   return (
     <>
       <a className="skip" href="#work">
@@ -132,9 +146,11 @@ function App() {
           <p className="label">02 / About me</p>
           <h2>Hi, I’m On.</h2>
           <p>
-            I’m a frontend developer with a soft spot for CSS. I like building
-            tools you can see and hear as you use them, from a map that tracks a
-            trip to an audio mixer that keeps every loop in time.
+            {"I’m a frontend developer with a soft spot for CSS. I like building tools you can see and hear as you use them, from a map that tracks a trip to an audio mixer that keeps every loop in time."
+              .split(" ")
+              .map((word, i) => (
+                <span key={i}>{word} </span>
+              ))}
           </p>
         </section>
       </main>

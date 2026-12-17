@@ -44,3 +44,34 @@ test("keyboard menu supports escape and navigation", async ({ page }) => {
   await expect(page.locator("footer")).toBeInViewport();
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+test("scroll motion follows progress and reverses", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const scrollTo = async (position: "start" | "signature" | "end") =>
+    page.evaluate((position) => {
+      const top =
+        position === "signature"
+          ? document.querySelector("#home")!.clientHeight - innerHeight
+          : position === "end"
+            ? document.body.scrollHeight
+            : 0;
+      window.scrollTo({ top, behavior: "instant" });
+    }, position);
+  const mark = page.locator(".signature");
+  await expect(mark).toHaveCSS("opacity", "0");
+  await scrollTo("signature");
+  await expect(mark).toHaveCSS("opacity", "1");
+  await expect(mark.locator("path")).toHaveCSS("stroke-dashoffset", "0px");
+  await expect(page.locator(".track")).toHaveCSS("opacity", "1");
+  await scrollTo("end");
+  await expect(page.locator(".links a").first()).toHaveCSS("opacity", "1");
+  await scrollTo("start");
+  await expect(mark).toHaveCSS("opacity", "0");
+  await expect(page.locator("header")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(mark).toHaveCSS("display", "none");
+  await expect(page.locator(".hero")).toHaveCSS("position", "relative");
+  await expect(page.locator("footer h2")).toHaveCSS("opacity", "1");
+});

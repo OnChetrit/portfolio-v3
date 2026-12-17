@@ -1,6 +1,6 @@
 # On Chetrit
 
-A frontend developer portfolio built with React, TypeScript and Vite. The portrait reveals a band of color on pointer movement. The intro, hover effect and scroll animations respect reduced motion preferences.
+A frontend developer portfolio built with React, TypeScript and Vite. The portrait reveals a band of color on pointer movement. GSAP ScrollTrigger controls the portrait, typography, project reveals and footer in src/motion.ts. Native scrolling and anchor navigation remain enabled. Reduced motion skips the scroll timeline and sticky intro.
 
 ## Development
 
