@@ -11,7 +11,7 @@ export const projects = [
     repo: "Wayfare",
     live: "https://wayfare-journey.vercel.app/",
     summary:
-      "Plan a trip on a map. Organize each day’s stops alongside flights, stays and expenses.",
+      "I built Wayfare around a map so you can see how far apart your stops are while you plan each day.",
     stack: ["Next.js", "TypeScript", "Supabase", "Google Maps"],
   },
   {
@@ -20,7 +20,7 @@ export const projects = [
     repo: "snippet-generator",
     live: "https://onchetrit.github.io/snippet-generator/",
     summary:
-      "Write VS Code snippets, preview how they expand as you type, then export them straight to your editor.",
+      "I wanted to see what a VS Code snippet would produce before saving it. Snippet Studio puts the editor and the live result side by side.",
     stack: ["React", "TypeScript", "Monaco Editor", "Sass"],
   },
   {
@@ -29,7 +29,8 @@ export const projects = [
     repo: "looper",
     live: "https://onchetrit.github.io/looper/",
     summary:
-      "Build a beat in your browser. Layer loops, mute individual tracks and adjust the mix while the music plays.",
+      "I used the Web Audio API to keep loops in sync while you bring tracks in and out of the mix.",
     stack: ["React", "Web Audio API", "Canvas API"],
   },
 ];
+export const sections = ["Home", "Work", "About", "Contact"];

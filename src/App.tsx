@@ -1,101 +1,39 @@
-import { useScrollMotion } from "./motion";
+import { useState } from "react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Copy, Check } from "lucide-react";
+import { profile, projects, sections } from "./content";
+import { Header } from "./Menu";
 import { Portrait } from "./Portrait";
-import { useRef } from "react";
-import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpRight,
-  Menu,
-  X,
-  CodeXml,
-} from "lucide-react";
-import { profile, projects } from "./content";
-import { Contours } from "./Contours";
-
-const sections = ["Home", "Work", "About", "Contact"];
-function Header() {
-  const menu = useRef<HTMLDialogElement>(null);
-  return (
-    <header>
-      <a href="#home" aria-label="On Chetrit home">
-        <img src="./favicon.svg" alt="" width="62" />
-      </a>
-      <nav aria-label="Main">
-        {sections.slice(0, 3).map((label) => (
-          <a key={label} href={"#" + label.toLowerCase()}>
-            {label}
-          </a>
-        ))}
-      </nav>
-      <div className="actions">
-        <a className="button" href="#contact">
-          Let's talk <ArrowUpRight size={19} />
-        </a>
-        <button
-          aria-label="Open menu"
-          aria-haspopup="dialog"
-          onClick={() => menu.current?.showModal()}
-        >
-          <Menu />
-        </button>
-      </div>
-      <dialog ref={menu} aria-label="Site menu">
-        <button aria-label="Close menu" onClick={() => menu.current?.close()}>
-          <X />
-        </button>
-        {sections.map((label) => (
-          <a
-            key={label}
-            href={"#" + label.toLowerCase()}
-            onClick={() => menu.current?.close()}
-          >
-            {label}
-            <ArrowUpRight />
-          </a>
-        ))}
-      </dialog>
-    </header>
-  );
-}
+import { useScrollMotion } from "./motion";
 
 function Hero() {
   return (
-    <section id="home">
+    <section id="home" tabIndex={-1}>
+      <Header />
       <div className="hero">
-        <Contours />
-        <Header />
-        <h1>On Chetrit</h1>
-        <div className="track" aria-hidden="true">
-          <div>{"Frontend developer / ".repeat(5)}</div>
-          <div>{"On Chetrit / ".repeat(8)}</div>
+        <div className="intro">
+          <p className="label">{profile.role}</p>
+          <h1>
+            On <em>Chetrit.</em>
+          </h1>
+          <p className="summary">
+            I build interfaces for planning trips, writing code and making
+            music.
+          </p>
+          <a className="button" href="#work" aria-label="Scroll to explore">
+            Explore my work <ArrowDown size={19} />
+          </a>
         </div>
         <Portrait />
-        <svg className="signature" aria-hidden="true" viewBox="0 0 400 300">
-          <path
-            pathLength="1"
-            d="M154 82 Q83 127 36 164 Q33 172 126 202 M279 14 Q196 131 138 287 Q174 222 205 181 M265 97 Q320 113 368 140 Q327 167 251 201 M56 239 Q199 207 342 223"
-          />
-        </svg>
-        <div className="role">
-          <CodeXml size={36} strokeWidth={2.5} />
-          <p>{profile.role}</p>
-        </div>
-        <a className="scroll" href="#work">
-          Scroll to explore{" "}
-          <span>
-            <ArrowDown />
-          </span>
-        </a>
       </div>
     </section>
   );
 }
 function Work() {
   return (
-    <section id="work">
-      <p className="label">01 / Portfolio</p>
+    <section id="work" tabIndex={-1}>
+      <p className="label">01 / Projects</p>
       <h2>
-        Selected work<sup>({projects.length})</sup>
+        Things I’ve <em>built.</em>
       </h2>
       {projects.map((project) => (
         <article key={project.repo}>
@@ -120,7 +58,7 @@ function Work() {
             </ul>
             <div className="actions">
               <a className="button" href={project.live}>
-                Live demo <ArrowUpRight size={18} />
+                Try it <ArrowUpRight size={18} />
               </a>
               <a href={profile.github + "/" + project.repo}>
                 Source <ArrowUpRight size={18} />
@@ -130,6 +68,78 @@ function Work() {
         </article>
       ))}
     </section>
+  );
+}
+const year = new Date().getFullYear();
+function Footer() {
+  const [status, setStatus] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setStatus("Copied!");
+    } catch {
+      setStatus(profile.email);
+    }
+  }
+  return (
+    <footer id="contact" tabIndex={-1}>
+      <div className="panel">
+        <div className="invitation">
+          <a href={"mailto:" + profile.email}>
+            {profile.email} <ArrowUpRight size={17} />
+          </a>
+          <button
+            className="copy"
+            aria-label="Copy email address"
+            onClick={copy}
+          >
+            {status === "Copied!" ? <Check size={17} /> : <Copy size={17} />}
+          </button>
+          <span role="status">{status}</span>
+          <h2>
+            What should we
+            <br />
+            <em>build next?</em>
+          </h2>
+        </div>
+        <div className="columns">
+          <nav aria-label="Footer">
+            <small>Explore</small>
+            {sections.slice(0, 3).map((label) => (
+              <a key={label} href={"#" + label.toLowerCase()}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <nav aria-label="Connect">
+            <small>Connect</small>
+            <a href={profile.github}>GitHub</a>
+            <a href={profile.linkedin}>LinkedIn</a>
+            <a href={"mailto:" + profile.email}>Email</a>
+          </nav>
+        </div>
+        <div className="ribbon" aria-hidden="true">
+          {Array.from({ length: 4 }, (_, i) => (
+            <span key={i}>React ✳ TypeScript ✳ CSS ✳ Next.js ✳ GSAP ✳ </span>
+          ))}
+        </div>
+        <img
+          className="endPortrait"
+          src="./on-800.webp"
+          loading="lazy"
+          alt=""
+        />
+        <a className="button" href={"mailto:" + profile.email}>
+          Start a conversation <ArrowUpRight size={18} />
+        </a>
+      </div>
+      <div className="credits">
+        © {year} On Chetrit
+        <a href="#home" aria-label="Back to top">
+          Back to top <ArrowUp size={16} />
+        </a>
+      </div>
+    </footer>
   );
 }
 function App() {
@@ -142,11 +152,15 @@ function App() {
       <main>
         <Hero />
         <Work />
-        <section id="about">
+        <section id="about" tabIndex={-1}>
           <p className="label">02 / About me</p>
-          <h2>Hi, I’m On.</h2>
-          <p>
-            {"I’m a frontend developer with a soft spot for CSS. I like building tools you can see and hear as you use them, from a map that tracks a trip to an audio mixer that keeps every loop in time."
+          <h2>
+            My favorite part?
+            <br />
+            <em>The tiny details.</em>
+          </h2>
+          <p className="bio">
+            {"A map that keeps your route in view. A code preview that changes with every keystroke. A beat that stays in time when you bring in a new track. Those are the moments I love working on as a frontend developer."
               .split(" ")
               .map((word, i) => (
                 <span key={i}>{word} </span>
@@ -154,26 +168,7 @@ function App() {
           </p>
         </section>
       </main>
-      <footer id="contact">
-        <p className="label">03 / Contact</p>
-        <h2>
-          <a href={"mailto:" + profile.email}>
-            Let's talk <ArrowUpRight />
-          </a>
-        </h2>
-        <div className="links">
-          <a href={"mailto:" + profile.email}>{profile.email}</a>
-          <a href={profile.github}>
-            GitHub <ArrowUpRight />
-          </a>
-          <a href={profile.linkedin}>
-            LinkedIn <ArrowUpRight />
-          </a>
-          <a href="#home" aria-label="Back to top">
-            <ArrowUp />
-          </a>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

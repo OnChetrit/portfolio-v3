@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("portfolio content and section navigation", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText("On Chetrit");
+  await expect(page.locator("h1")).toHaveText("On Chetrit.");
   await expect(
     page.getByText("Frontend Developer", { exact: true }),
   ).toBeVisible();
@@ -45,33 +45,41 @@ test("keyboard menu supports escape and navigation", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeHidden();
 });
 
-test("scroll motion follows progress and reverses", async ({ page }) => {
+test("scrolling rotates the portrait frame and reversing restores it", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  const scrollTo = async (position: "start" | "signature" | "end") =>
-    page.evaluate((position) => {
-      const top =
-        position === "signature"
-          ? document.querySelector("#home")!.clientHeight - innerHeight
-          : position === "end"
-            ? document.body.scrollHeight
-            : 0;
-      window.scrollTo({ top, behavior: "instant" });
-    }, position);
-  const mark = page.locator(".signature");
-  await expect(mark).toHaveCSS("opacity", "0");
-  await scrollTo("signature");
-  await expect(mark).toHaveCSS("opacity", "1");
-  await expect(mark.locator("path")).toHaveCSS("stroke-dashoffset", "0px");
-  await expect(page.locator(".track")).toHaveCSS("opacity", "1");
-  await scrollTo("end");
-  await expect(page.locator(".links a").first()).toHaveCSS("opacity", "1");
-  await scrollTo("start");
-  await expect(mark).toHaveCSS("opacity", "0");
-  await expect(page.locator("header")).toBeVisible();
+  const frame = page.locator(".bloom");
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+  await expect(frame).not.toHaveAttribute("transform", "rotate(0 300 300)");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(frame).toHaveAttribute("transform", "rotate(0 300 300)");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(mark).toHaveCSS("display", "none");
-  await expect(page.locator(".hero")).toHaveCSS("position", "relative");
-  await expect(page.locator("footer h2")).toHaveCSS("opacity", "1");
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+  await expect(frame).toHaveAttribute("transform", "rotate(0 300 300)");
+});
+test("animated menu opens, closes and navigates after reopening", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const open = page.getByLabel("Open menu");
+  await open.click();
+  const link = page.locator("dialog nav a").last();
+  await expect(link).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+  await open.click();
+  await link.click();
+  await expect(page.locator("dialog")).toBeHidden();
+  await expect(page.locator("footer")).toBeInViewport();
+});
+
+test("copy email provides feedback", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-write"]);
+  await page.goto("/#contact");
+  await page.getByRole("button", { name: "Copy email address" }).click();
+  await expect(page.getByRole("status")).toHaveText("Copied!");
 });
