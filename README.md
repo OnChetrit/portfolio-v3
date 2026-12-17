@@ -1,6 +1,6 @@
 # On Chetrit
 
-A frontend developer portfolio built with React, TypeScript and Vite. GSAP animates the menu, portrait frame, project reveals and footer. Reduced motion skips these effects. The menu supports Escape and restores focus when dismissed.
+A frontend developer portfolio built with React, TypeScript and Vite. GSAP animates the menu, record artwork, project reveals and footer. Reduced motion skips these effects. The menu supports Escape and restores focus when dismissed.
 
 ## Development
 

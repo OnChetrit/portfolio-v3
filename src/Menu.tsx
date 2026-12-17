@@ -31,17 +31,6 @@ export function Header() {
           ease: "power3.out",
         },
         0.22,
-      )
-      .from(
-        panel.querySelector("img"),
-        {
-          rotation: 12,
-          yPercent: 25,
-          opacity: 0,
-          duration: 0.55,
-          ease: "power3.out",
-        },
-        0.27,
       );
   }
   function close(target?: string) {
@@ -113,7 +102,6 @@ export function Header() {
               </a>
             ))}
           </nav>
-          <img src="./on-800.webp" alt="" />
         </div>
         <a href={"mailto:" + profile.email}>
           {profile.email} <ArrowUpRight />

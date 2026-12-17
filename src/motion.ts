@@ -11,7 +11,7 @@ function animate() {
     stagger: 0.08,
     ease: "power3.out",
   });
-  gsap.from(".portrait", {
+  gsap.from(".record-art", {
     scale: 0.8,
     opacity: 0,
     duration: 0.95,
@@ -28,55 +28,36 @@ function animate() {
   });
   hero
     .to(".bloom", { attr: { transform: "rotate(108 300 300)" } }, 0)
+    .to(".vinyl", { rotation: 220, svgOrigin: "300 300" }, 0)
     .to(".orbit", { rotation: -65, svgOrigin: "300 300" }, 0)
     .to(".intro", { yPercent: 10 }, 0)
-    .to(".portrait", { yPercent: 9 }, 0);
-  gsap.utils.toArray<HTMLElement>("article").forEach((card, i) => {
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: card,
-        start: "top 96%",
-        end: "top 46%",
-        scrub: true,
-      },
-    });
-    timeline
-      .from(
-        card.querySelector(".preview"),
-        {
-          rotation: i % 2 ? 7 : -7,
-          scale: 0.7,
-          transformOrigin: i % 2 ? "100% 100%" : "0 100%",
-          duration: 1,
+    .to(".record-art", { yPercent: 9 }, 0);
+  // Only the trigger depends on scroll. Once visible, a project settles
+  // into place even when the reader pauses or reverses direction.
+  gsap.utils.toArray<HTMLElement>("article").forEach((card) => {
+    const preview = card.querySelector(".preview")!;
+    const details = card.querySelector(".details")!;
+    gsap
+      .timeline({
+        defaults: {
+          ease: "power3.out",
+          duration: 0.7,
+          clearProps: "transform",
         },
+        scrollTrigger: {
+          trigger: card,
+          start: "top 80%",
+          once: true,
+          fastScrollEnd: true,
+        },
+      })
+      .from(preview, { y: 48, scale: 0.96 }, 0)
+      .from(
+        preview.querySelector("img"),
+        { yPercent: 8, scale: 1.06, duration: 0.9 },
         0,
       )
-      .from(
-        card.querySelectorAll("h3,p,li,.actions"),
-        { y: 40, opacity: 0, duration: 0.52, stagger: 0.06 },
-        0.04,
-      );
-  });
-  gsap.from(".bio span", {
-    color: "#af8d85",
-    duration: 1,
-    stagger: 0.12,
-    scrollTrigger: {
-      trigger: ".bio",
-      start: "top 88%",
-      end: "clamp(bottom 64%)",
-      scrub: true,
-    },
-  });
-  gsap.from(".endPortrait", {
-    scale: 0.68,
-    transformOrigin: "center bottom",
-    scrollTrigger: {
-      trigger: "footer",
-      start: "top 90%",
-      end: "max",
-      scrub: true,
-    },
+      .from(details, { y: 32 }, 0.075);
   });
   gsap.to(".ribbon span", {
     xPercent: -100,

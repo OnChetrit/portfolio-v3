@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Copy, Check } from "lucide-react";
 import { profile, projects, sections } from "./content";
 import { Header } from "./Menu";
-import { Portrait } from "./Portrait";
+import { RecordArt } from "./RecordArt";
 import { useScrollMotion } from "./motion";
 
 function Hero() {
@@ -23,7 +23,7 @@ function Hero() {
             Explore my work <ArrowDown size={19} />
           </a>
         </div>
-        <Portrait />
+        <RecordArt />
       </div>
     </section>
   );
@@ -48,7 +48,7 @@ function Work() {
               alt={project.name + " interface"}
             />
           </a>
-          <div>
+          <div className="details">
             <h3>{project.name}</h3>
             <p>{project.summary}</p>
             <ul>
@@ -123,12 +123,7 @@ function Footer() {
             <span key={i}>React ✳ TypeScript ✳ CSS ✳ Next.js ✳ GSAP ✳ </span>
           ))}
         </div>
-        <img
-          className="endPortrait"
-          src="./on-800.webp"
-          loading="lazy"
-          alt=""
-        />
+
         <a className="button" href={"mailto:" + profile.email}>
           Start a conversation <ArrowUpRight size={18} />
         </a>
@@ -160,11 +155,10 @@ function App() {
             <em>The tiny details.</em>
           </h2>
           <p className="bio">
-            {"A map that keeps your route in view. A code preview that changes with every keystroke. A beat that stays in time when you bring in a new track. Those are the moments I love working on as a frontend developer."
-              .split(" ")
-              .map((word, i) => (
-                <span key={i}>{word} </span>
-              ))}
+            A map that keeps your route in view. A code preview that changes
+            with every keystroke. A beat that stays in time when you bring in a
+            new track. Those are the moments I love working on as a frontend
+            developer.
           </p>
         </section>
       </main>

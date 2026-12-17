@@ -45,7 +45,7 @@ test("keyboard menu supports escape and navigation", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeHidden();
 });
 
-test("scrolling rotates the portrait frame and reversing restores it", async ({
+test("scrolling rotates the record artwork and reversing restores it", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -82,4 +82,28 @@ test("copy email provides feedback", async ({ page, context }) => {
   await page.goto("/#contact");
   await page.getByRole("button", { name: "Copy email address" }).click();
   await expect(page.getByRole("status")).toHaveText("Copied!");
+});
+
+test("project entrances settle while paused and stay visible on the return scroll", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('img[src*="on-"],svg image')).toHaveCount(0);
+  const projects = await page.getByRole("article").all();
+  for (const card of [...projects, ...projects.slice().reverse()]) {
+    await card.evaluate((el) =>
+      window.scrollBy({
+        top: el.getBoundingClientRect().top - innerHeight * 0.67,
+        behavior: "instant",
+      }),
+    );
+    await expect(card.locator(".preview")).toHaveCSS("transform", "none");
+    await expect(card.locator(".details")).toHaveCSS("transform", "none");
+    await expect(card.locator("p")).toHaveCSS("opacity", "1");
+    await expect(card.locator("p")).toHaveCSS("color", "rgb(255, 241, 230)");
+  }
+  await page.locator(".bio").scrollIntoViewIfNeeded();
+  await expect(page.locator(".bio")).toHaveCSS("color", "rgb(48, 30, 57)");
 });

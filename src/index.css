@@ -79,9 +79,7 @@ header {
   border-radius: 50px;
   padding: 16px 25px;
   gap: 16px;
-  transition:
-    background 0.25s,
-    translate 0.25s;
+  transition: translate 0.25s;
 }
 .button:hover,
 .actions button:hover,
@@ -137,13 +135,8 @@ dialog::backdrop {
   justify-content: space-between;
   align-items: center;
 }
-.menuBody img {
-  width: min(33vw, 50vh);
-  background: var(--orange);
-  border-radius: 50% 50% 12px 12px;
-}
 .menuBody nav {
-  width: 52%;
+  width: 100%;
 }
 .menuBody nav a {
   display: flex;
@@ -222,7 +215,7 @@ h1 em {
   letter-spacing: -0.035em;
   margin: 0 0 4vh;
 }
-.portrait {
+.record-art {
   width: 100%;
   max-height: 81svh;
   overflow: visible;
@@ -235,7 +228,7 @@ h1 em {
 #work {
   background: var(--ink);
   color: var(--paper);
-  border-radius: 4vw 4vw 0 0;
+  border-radius: 4vw;
 }
 #work .button,
 .menuTop button:hover {
@@ -259,7 +252,7 @@ article {
   gap: 6vw;
   align-items: center;
   padding: 5vw 0;
-  border-top: 1px solid #44453e;
+  border-top: 1px solid #66516d;
 }
 .preview {
   padding: 8%;
@@ -282,7 +275,7 @@ h3 {
   line-height: 1.1;
 }
 article p {
-  color: #cdcec7;
+  color: var(--paper);
   margin: 20px 0;
   font-size: clamp(17px, 1.4vw, 28px);
   line-height: 1.5;
@@ -298,7 +291,7 @@ ul {
 }
 li {
   font-size: 13px;
-  border: 1px solid #666;
+  border: 1px solid #927d99;
   border-radius: 30px;
   padding: 6px 12px;
 }
@@ -320,9 +313,7 @@ article:nth-of-type(2) {
 article:nth-of-type(2) .preview {
   order: 2;
 }
-article p {
-  color: var(--paper);
-}
+
 .bio {
   font-size: clamp(24px, 3vw, 60px);
   letter-spacing: -0.04em;
@@ -412,13 +403,6 @@ small {
 .menuBody small {
   color: var(--ink);
 }
-.endPortrait {
-  position: absolute;
-  bottom: -1.7vw;
-  left: 50%;
-  translate: -50%;
-  width: 32vw;
-}
 .ribbon {
   position: absolute;
   display: flex;
@@ -436,7 +420,7 @@ small {
 }
 .panel .button {
   position: absolute;
-  bottom: 0.4vw;
+  bottom: calc(11vw + 3.5vw + 1.5em);
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
@@ -451,9 +435,6 @@ small {
   letter-spacing: 0;
 }
 @media (max-width: 850px) {
-  .menuBody img {
-    display: none;
-  }
   .menuBody nav {
     width: 100%;
   }
@@ -496,7 +477,7 @@ small {
     margin: 0 auto 2.5vh;
     font-size: 17px;
   }
-  .portrait {
+  .record-art {
     width: min(94vw, 53svh);
     margin-top: 2vh;
   }
@@ -532,22 +513,19 @@ small {
     margin-top: 4vw;
   }
   .columns {
-    padding: 7vw 5vw 28vw;
+    padding: 7vw 9vw calc(18vw + 74px);
   }
   .columns nav {
     font-size: clamp(16px, 4vw, 25px);
     gap: 4px;
   }
-  .endPortrait {
-    width: 51vw;
-  }
   .ribbon {
     font-size: 5vw;
-    bottom: 12vw;
+    bottom: 4vw;
   }
   .panel .button {
     font-size: 13px;
-    bottom: 2vw;
+    bottom: calc(18vw + 10px);
   }
   .credits {
     font-size: 10px;
