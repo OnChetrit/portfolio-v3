@@ -2,7 +2,7 @@
 const bloom =
   Array.from({ length: 720 }, (_, i) => {
     const t = (i * Math.PI) / 360;
-    const radius = 242 + 19 * Math.cos(10 * t);
+    const radius = 242 + 10 * Math.cos(16 * t);
     return (
       (i ? "L" : "M") +
       (300 + radius * Math.cos(t)).toFixed(2) +
@@ -17,13 +17,24 @@ export function RecordArt() {
       className="record-art"
       viewBox="0 0 600 600"
       aria-hidden="true"
-      fill="currentColor"
+      fill="var(--brass)"
     >
       <defs>
+        <radialGradient id="red" cx=".34" cy=".26" r=".78">
+          <stop stopColor="#ff9a86" />
+          <stop offset=".22" stopColor="#e14436" />
+          <stop offset=".7" stopColor="#861c14" />
+          <stop offset="1" stopColor="#350d09" />
+        </radialGradient>
+        <radialGradient id="cue" cx=".32" cy=".25" r=".8">
+          <stop stopColor="#fff" />
+          <stop offset=".6" stopColor="#ede4cf" />
+          <stop offset="1" stopColor="#807863" />
+        </radialGradient>
         <linearGradient id="sunset" x1="20%" y1="0%" x2="70%" y2="95%">
-          <stop stopColor="#ffaf69" />
-          <stop offset=".44" stopColor="#ff785c" />
-          <stop offset="1" stopColor="#a086ff" />
+          <stop stopColor="#e4c78b" />
+          <stop offset=".44" stopColor="#62937a" />
+          <stop offset="1" stopColor="#194e42" />
         </linearGradient>
         <clipPath id="flower">
           <path className="bloom" transform="rotate(0 300 300)" d={bloom} />
@@ -36,7 +47,7 @@ export function RecordArt() {
       <g clipPath="url(#flower)">
         <rect width="600" height="600" fill="url(#sunset)" />
         <g className="vinyl">
-          <circle cx="300" cy="300" r="200" fill="var(--ink)" />
+          <circle cx="300" cy="300" r="200" fill="#090b0b" />
           {Array.from({ length: 32 }, (_, i) => (
             <circle
               key={i}
@@ -44,18 +55,19 @@ export function RecordArt() {
               cy="300"
               r={78 + i * 3.7}
               fill="none"
-              stroke="var(--iris)"
+              stroke="#b7c9bf"
               strokeOpacity={i % 7 === 0 ? 0.55 : 0.2}
               strokeWidth={i % 7 === 0 ? 1.6 : 0.8}
             />
           ))}
-          <g fill="var(--iris)" opacity=".18">
+          <g fill="#d5ddda" opacity=".13">
             <path d="M300 300L118 228A196 196 0 0 1 195 135Z" />
             <path d="M300 300L482 372A196 196 0 0 1 405 465Z" />
           </g>
-          <circle cx="300" cy="300" r="70" fill="var(--iris)" />
+          <circle cx="300" cy="300" r="70" fill="var(--brass)" />
           <circle cx="300" cy="300" r="63" stroke="var(--ink)" fill="none" />
           <text
+            fill="var(--ink)"
             x="300"
             y="280"
             textAnchor="middle"
@@ -75,7 +87,7 @@ export function RecordArt() {
           />
           <path
             d="M263 330H337M275 338H325"
-            stroke="currentColor"
+            stroke="var(--ink)"
             strokeWidth="3"
           />
         </g>
@@ -83,12 +95,13 @@ export function RecordArt() {
       <g className="orbit">
         <path
           d="M105 299 C-74 459 52 518 314 409 S685 131 496 159"
-          stroke="var(--ink)"
+          stroke="var(--paper)"
           fill="none"
           strokeWidth="2"
         />
-        <use href="#spark" x="524" y="269" />
-        <use href="#spark" x="73" y="455" />
+        <circle cx="524" cy="269" r="29" fill="url(#red)" />
+        <ellipse cx="514" cy="257" rx="6" ry="3" fill="white" opacity=".85" />
+        <circle cx="73" cy="455" r="29" fill="url(#cue)" />
       </g>
       <use href="#spark" x="108" y="81" />
       <use href="#spark" transform="translate(146 54) scale(.4)" />

@@ -1,0 +1,206 @@
+#side-b {
+  margin: 0 var(--pad);
+  padding: 6vw 0;
+  border-top: 1px solid #47534b;
+}
+#side-b em {
+  color: var(--brass);
+}
+.tracks {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8vw;
+  align-items: center;
+}
+.playlist button {
+  display: flex;
+  width: 100%;
+  gap: 1.5vw;
+  letter-spacing: -0.055em;
+  font-size: clamp(30px, 4vw, 78px);
+  padding: 1.4vw 0;
+  border-bottom: 1px solid #46534b;
+  transition: color 0.2s;
+}
+.playlist button[aria-pressed="true"],
+.playlist button:hover {
+  color: var(--brass);
+}
+.playlist button[aria-pressed="true"] svg {
+  rotate: 45deg;
+}
+.playlist svg {
+  margin-left: auto;
+  width: 0.65em;
+  height: 0.65em;
+  transition: rotate 0.3s;
+}
+.playlist small {
+  margin: 0;
+}
+.sleeve p {
+  margin-top: 18px;
+  line-height: 1.5;
+}
+.scene {
+  aspect-ratio: 5/3;
+  display: grid;
+  place-items: stretch;
+}
+.scene > * {
+  border-radius: 20px;
+  overflow: hidden;
+  width: 100%;
+}
+.scene svg {
+  width: 100%;
+  display: block;
+}
+.instrument {
+  padding: 3% 0;
+  display: grid;
+  background:
+    radial-gradient(
+      circle at 64% 50%,
+      #0c0e0b 0 24%,
+      #bf9249 24.3% 25%,
+      #362318 25.2% 26%,
+      #bc915b 26.2% 27%,
+      transparent 27.2%
+    ),
+    repeating-linear-gradient(1deg, #34221333 0 1px, transparent 2px 5px),
+    linear-gradient(120deg, #60371e, #b3723a 55%, #5b2c11);
+}
+.instrument button {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 0;
+  text-shadow: 0 1px 4px black;
+  padding: 0;
+  font-family: monospace;
+}
+.instrument span {
+  background: linear-gradient(#fffceb, #ccae7e);
+  box-shadow: 0 3px 4px #000b;
+}
+.instrument button:hover span,
+.instrument button:focus-visible span {
+  background: white;
+  box-shadow: 0 0 12px #ffcf82;
+}
+.instrument button:focus-visible {
+  outline-offset: -4px;
+}
+.table,
+.lake {
+  padding: 0;
+  background: #247554;
+  display: block;
+}
+.table {
+  border: 9px solid #543b29;
+}
+.table svg {
+  background: radial-gradient(#32966f, #10583d);
+}
+.lake {
+  background: linear-gradient(#996658, #f0be79 52%, #285451 52%);
+}
+.riddle {
+  background: var(--felt);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2vw;
+  padding: 6%;
+}
+.riddle p {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 36px);
+  letter-spacing: -0.035em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    animation: sleeve 0.4s ease-out;
+  }
+  @keyframes sleeve {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+  .shot .whiteBall {
+    animation: cue-ball 0.48s linear forwards;
+  }
+  .shot .redBall {
+    animation: pot 0.55s 0.48s linear forwards;
+  }
+  @keyframes cue-ball {
+    to {
+      transform: translate(227.87px, -95.71px);
+    }
+  }
+  @keyframes pot {
+    90% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(160px, -67.2px);
+      opacity: 0;
+    }
+  }
+  .cast {
+    animation: cast-line 1s ease-out;
+  }
+  @keyframes cast-line {
+    0% {
+      transform: translate(-255px, 0);
+    }
+    45% {
+      transform: translate(-85px, -170px);
+    }
+    85% {
+      transform: translate(0, 7px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot .redBall {
+    opacity: 0;
+  }
+  .shot .whiteBall {
+    transform: translate(227.87px, -95.71px);
+  }
+}
+@media (max-width: 850px) {
+  #side-b {
+    padding: 50px 0;
+  }
+  .tracks {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .playlist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .playlist button {
+    font-size: clamp(20px, 5vw, 32px);
+    padding: 12px 0;
+  }
+  .playlist small {
+    font-size: 10px;
+  }
+  .riddle {
+    gap: 16px;
+  }
+  .instrument button {
+    grid-template-columns: 34px 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cast ellipse:first-child {
+    stroke-width: 4;
+  }
+}

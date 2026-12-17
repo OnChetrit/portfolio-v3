@@ -2,6 +2,8 @@
 
 A frontend developer portfolio built with React, TypeScript and Vite. GSAP animates the menu, record artwork, project reveals and footer. Reduced motion skips these effects. The menu supports Escape and restores focus when dismissed.
 
+Side B pairs four interests with small interactions. Guitar notes are synthesized in the browser using the Web Audio API only after a string is activated. The snooker and fishing scenes use SVG and CSS. Edit these scenes and the riddle in [src/SideB.tsx](src/SideB.tsx).
+
 ## Development
 
 Use Node.js 24 and npm.

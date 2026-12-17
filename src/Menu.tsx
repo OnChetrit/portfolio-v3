@@ -90,10 +90,10 @@ export function Header() {
             {sections.map((label, i) => (
               <a
                 key={label}
-                href={"#" + label.toLowerCase()}
+                href={"#" + label.toLowerCase().replace(" ", "-")}
                 onClick={(event) => {
                   event.preventDefault();
-                  close(label.toLowerCase());
+                  close(label.toLowerCase().replace(" ", "-"));
                 }}
               >
                 <small>0{i + 1}</small>

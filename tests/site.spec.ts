@@ -102,8 +102,36 @@ test("project entrances settle while paused and stay visible on the return scrol
     await expect(card.locator(".preview")).toHaveCSS("transform", "none");
     await expect(card.locator(".details")).toHaveCSS("transform", "none");
     await expect(card.locator("p")).toHaveCSS("opacity", "1");
-    await expect(card.locator("p")).toHaveCSS("color", "rgb(255, 241, 230)");
+    await expect(card.locator("p")).toHaveCSS("color", "rgb(245, 237, 219)");
   }
   await page.locator(".bio").scrollIntoViewIfNeeded();
-  await expect(page.locator(".bio")).toHaveCSS("color", "rgb(48, 30, 57)");
+  await expect(page.locator(".bio")).toHaveCSS("color", "rgb(245, 237, 219)");
+});
+
+test("Side B offers six strings, a clear shot, fishing and a reversible riddle", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await page.getByRole("link", { name: "Side B" }).first().click();
+  const side = page.locator("#side-b");
+  await expect(side).toBeInViewport();
+  const strings = side.getByRole("button", { name: /Play .* string/ });
+  await expect(strings).toHaveCount(6);
+  for (const button of await strings.all()) await button.click();
+  const select = (name: string) =>
+    side.getByRole("button", { name, exact: true }).click();
+  await select("Snooker");
+  await select("Play a snooker shot");
+  await expect(side.locator(".redBall")).toHaveCSS("opacity", "0");
+  await select("Fishing");
+  await select("Cast a fishing line");
+  await expect(side.locator(".cast")).toBeVisible();
+  await select("Riddles");
+  await select("Reveal answer");
+  await expect(side.getByText(/A vinyl record/)).toBeVisible();
+  await select("Read again");
+  await expect(side.getByText(/What am I/)).toBeVisible();
+  expect(errors).toEqual([]);
 });

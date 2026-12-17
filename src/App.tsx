@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Copy, Check } from "lucide-react";
 import { profile, projects, sections } from "./content";
+import { SideB } from "./SideB";
 import { Header } from "./Menu";
 import { RecordArt } from "./RecordArt";
 import { useScrollMotion } from "./motion";
@@ -19,9 +20,14 @@ function Hero() {
             I build interfaces for planning trips, writing code and making
             music.
           </p>
-          <a className="button" href="#work" aria-label="Scroll to explore">
-            Explore my work <ArrowDown size={19} />
-          </a>
+          <div className="heroLinks">
+            <a className="button" href="#work" aria-label="Scroll to explore">
+              Explore my work <ArrowDown size={19} />
+            </a>
+            <a href="#side-b">
+              Side B <ArrowDown size={18} />
+            </a>
+          </div>
         </div>
         <RecordArt />
       </div>
@@ -105,8 +111,8 @@ function Footer() {
         <div className="columns">
           <nav aria-label="Footer">
             <small>Explore</small>
-            {sections.slice(0, 3).map((label) => (
-              <a key={label} href={"#" + label.toLowerCase()}>
+            {sections.slice(0, -1).map((label) => (
+              <a key={label} href={"#" + label.toLowerCase().replace(" ", "-")}>
                 {label}
               </a>
             ))}
@@ -161,6 +167,7 @@ function App() {
             developer.
           </p>
         </section>
+        <SideB />
       </main>
       <Footer />
     </>

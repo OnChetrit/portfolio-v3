@@ -33,4 +33,4 @@ export const projects = [
     stack: ["React", "Web Audio API", "Canvas API"],
   },
 ];
-export const sections = ["Home", "Work", "About", "Contact"];
+export const sections = ["Home", "Work", "About", "Side B", "Contact"];
