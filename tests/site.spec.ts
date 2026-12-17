@@ -8,17 +8,25 @@ test("portfolio content and section navigation", async ({ page }) => {
   ).toBeVisible();
   await page.getByRole("link", { name: "Scroll to explore" }).click();
   await expect(page.locator("#work h2")).toBeInViewport();
-  await expect(page.getByRole("article")).toHaveCount(3);
-  for (const project of await page.getByRole("article").all()) {
-    await project.scrollIntoViewIfNeeded();
+  const work = page.locator("#work");
+  await expect(work.locator(".cover")).toHaveCount(3);
+  for (const title of ["Wayfare", "Snippet Studio", "Looper"]) {
+    await expect(work.locator("article h3")).toHaveText(title);
+    await work.getByRole("button", { name: "Preview " + title }).click();
+    const modal = page.getByRole("dialog");
+    await expect(modal).toBeVisible();
     await expect
-      .poll(() => project.locator("img").evaluate((img) => img.naturalWidth))
+      .poll(() => modal.locator("img").evaluate((img) => img.naturalWidth))
       .toBeGreaterThan(0);
-    await expect(project.getByText("Source")).toHaveAttribute(
+    await page.keyboard.press("Escape");
+    await expect(modal).toBeHidden();
+    await expect(work.getByText("Source")).toHaveAttribute(
       "href",
       /^https:\/\/github.com\/OnChetrit\//,
     );
+    await work.getByLabel("Next project").click();
   }
+  await expect(work.locator("article h3")).toHaveText("Wayfare");
   await expect(page.locator("footer a").first()).toHaveAttribute(
     "href",
     "mailto:onchetrit@gmail.com",
@@ -73,7 +81,7 @@ test("animated menu opens, closes and navigates after reopening", async ({
   await expect(open).toBeFocused();
   await open.click();
   await link.click();
-  await expect(page.locator("dialog")).toBeHidden();
+  await expect(page.locator("header dialog")).toBeHidden();
   await expect(page.locator("footer")).toBeInViewport();
 });
 
@@ -84,30 +92,21 @@ test("copy email provides feedback", async ({ page, context }) => {
   await expect(page.getByRole("status")).toHaveText("Copied!");
 });
 
-test("project entrances settle while paused and stay visible on the return scroll", async ({
+test("Side A loads from a direct link and supports keyboard navigation", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('img[src*="on-"],svg image')).toHaveCount(0);
-  const projects = await page.getByRole("article").all();
-  for (const card of [...projects, ...projects.slice().reverse()]) {
-    await card.evaluate((el) =>
-      window.scrollBy({
-        top: el.getBoundingClientRect().top - innerHeight * 0.67,
-        behavior: "instant",
-      }),
-    );
-    await expect(card.locator(".preview")).toHaveCSS("transform", "none");
-    await expect(card.locator(".details")).toHaveCSS("transform", "none");
-    await expect(card.locator("p")).toHaveCSS("opacity", "1");
-    await expect(card.locator("p")).toHaveCSS("color", "rgb(245, 237, 219)");
-  }
-  await page.locator(".bio").scrollIntoViewIfNeeded();
+  await page.goto("/#work");
+  const work = page.locator("#work");
+  await expect(work.locator("h2")).toBeInViewport();
+  await expect(work.locator(".crate")).toHaveCSS("transform", "none");
+  await work.locator(".current").focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(work.locator("article h3")).toHaveText("Looper");
+  await page.keyboard.press("ArrowRight");
+  await expect(work.locator("article h3")).toHaveText("Wayfare");
   await expect(page.locator(".bio")).toHaveCSS("color", "rgb(245, 237, 219)");
 });
-
 test("Side B offers six strings, a clear shot, fishing and a reversible riddle", async ({
   page,
 }) => {

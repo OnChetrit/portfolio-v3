@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Copy, Check } from "lucide-react";
-import { profile, projects, sections } from "./content";
+import { profile, sections } from "./content";
 import { SideB } from "./SideB";
+import { Work } from "./Work";
 import { Header } from "./Menu";
 import { RecordArt } from "./RecordArt";
 import { useScrollMotion } from "./motion";
@@ -31,48 +32,6 @@ function Hero() {
         </div>
         <RecordArt />
       </div>
-    </section>
-  );
-}
-function Work() {
-  return (
-    <section id="work" tabIndex={-1}>
-      <p className="label">01 / Projects</p>
-      <h2>
-        Things I’ve <em>built.</em>
-      </h2>
-      {projects.map((project) => (
-        <article key={project.repo}>
-          <a
-            className="preview"
-            href={project.live}
-            aria-label={"Open " + project.name}
-          >
-            <img
-              loading="lazy"
-              src={`./${project.image}.webp`}
-              alt={project.name + " interface"}
-            />
-          </a>
-          <div className="details">
-            <h3>{project.name}</h3>
-            <p>{project.summary}</p>
-            <ul>
-              {project.stack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="actions">
-              <a className="button" href={project.live}>
-                Try it <ArrowUpRight size={18} />
-              </a>
-              <a href={profile.github + "/" + project.repo}>
-                Source <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-        </article>
-      ))}
     </section>
   );
 }

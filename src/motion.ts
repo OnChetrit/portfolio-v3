@@ -32,32 +32,18 @@ function animate() {
     .to(".orbit", { rotation: -65, svgOrigin: "300 300" }, 0)
     .to(".intro", { yPercent: 10 }, 0)
     .to(".record-art", { yPercent: 9 }, 0);
-  // Only the trigger depends on scroll. Once visible, a project settles
-  // into place even when the reader pauses or reverses direction.
-  gsap.utils.toArray<HTMLElement>("article").forEach((card) => {
-    const preview = card.querySelector(".preview")!;
-    const details = card.querySelector(".details")!;
-    gsap
-      .timeline({
-        defaults: {
-          ease: "power3.out",
-          duration: 0.7,
-          clearProps: "transform",
-        },
-        scrollTrigger: {
-          trigger: card,
-          start: "top 80%",
-          once: true,
-          fastScrollEnd: true,
-        },
-      })
-      .from(preview, { y: 48, scale: 0.96 }, 0)
-      .from(
-        preview.querySelector("img"),
-        { yPercent: 8, scale: 1.06, duration: 0.9 },
-        0,
-      )
-      .from(details, { y: 32 }, 0.075);
+  gsap.from(".crate", {
+    y: 55,
+    scale: 0.93,
+    duration: 0.85,
+    ease: "power3.out",
+    clearProps: "transform",
+    scrollTrigger: {
+      trigger: "#work",
+      start: "top 78%",
+      once: true,
+      fastScrollEnd: true,
+    },
   });
   gsap.to(".ribbon span", {
     xPercent: -100,
@@ -76,8 +62,19 @@ export function useScrollMotion() {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", animate);
     let active = true;
+    const anchor = window.location.hash.slice(1);
     document.fonts.ready.then(() => {
-      if (active) ScrollTrigger.refresh();
+      if (!active) return;
+      ScrollTrigger.refresh();
+      // Restore deep links after the fonts and scroll positions settle.
+      if (
+        anchor &&
+        window.location.hash.slice(1) === anchor &&
+        window.scrollY === 0
+      )
+        document
+          .getElementById(anchor)
+          ?.scrollIntoView({ behavior: "instant" });
     });
     return () => {
       active = false;

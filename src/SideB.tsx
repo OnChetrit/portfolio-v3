@@ -74,6 +74,19 @@ function Snooker() {
         className={shot ? "shot" : ""}
         aria-hidden="true"
       >
+        <defs>
+          <radialGradient id="red" cx=".34" cy=".26" r=".78">
+            <stop stopColor="#ff9a86" />
+            <stop offset=".22" stopColor="#e14436" />
+            <stop offset=".7" stopColor="#861c14" />
+            <stop offset="1" stopColor="#350d09" />
+          </radialGradient>
+          <radialGradient id="cue" cx=".32" cy=".25" r=".8">
+            <stop stopColor="#fff" />
+            <stop offset=".6" stopColor="#ede4cf" />
+            <stop offset="1" stopColor="#807863" />
+          </radialGradient>
+        </defs>
         <path
           d="M108 0V300M108 95a55 55 0 0 0 0 110"
           stroke="#f5eddb99"

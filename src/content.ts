@@ -7,6 +7,7 @@ export const profile = {
 export const projects = [
   {
     name: "Wayfare",
+    category: "Travel planner",
     image: "wayfare",
     repo: "Wayfare",
     live: "https://wayfare-journey.vercel.app/",
@@ -16,6 +17,7 @@ export const projects = [
   },
   {
     name: "Snippet Studio",
+    category: "Developer tools",
     image: "snippet-studio",
     repo: "snippet-generator",
     live: "https://onchetrit.github.io/snippet-generator/",
@@ -25,6 +27,7 @@ export const projects = [
   },
   {
     name: "Looper",
+    category: "Audio mixer",
     image: "looper",
     repo: "looper",
     live: "https://onchetrit.github.io/looper/",
